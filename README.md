@@ -93,6 +93,19 @@ normal transactions. This is what makes anomaly detection plausible here:
 3. Open the notebook and update `base_path` if needed.
 
 ## Next steps
+This project simulates a **cold start**: no labels, no customer history and
+anonymized features. Production fraud systems work differently. They rely mainly
+on supervised models trained on confirmed fraud (chargebacks, customer reports),
+compare each transaction with **the customer's own history** (velocity, location,
+device, merchant), and combine several layers: rules, supervised scoring,
+anomaly detection for new patterns, network analysis and step-up authentication.
+Within that setup, this project's detectors fit as the layer that flags
+patterns not seen before.
+
 - Combine Isolation Forest and PCA distance by rank averaging.
 - Route very large transactions to a separate review queue.
 - Move to a semi-supervised setup as analysts confirm alerts.
+- Add customer-level features (spending profile, velocity) on a dataset with
+  customer IDs, so anomalies are measured against each customer's own behavior.
+- Exploit fraud clustering (seen in the LOF diagnostic) with graph or
+  cluster-based methods instead of fighting it.
